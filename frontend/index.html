@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug + Coffee | Gestión de Cafetería</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🪲 Bug + Coffee ☕</h1>
+                <p>Donde los errores se solucionan con cafeína | Admin Panel</p>
+            </div>
+            <div class="header-overlay"></div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="inventario">📦 Inventario</button>
+            <button class="tab-button" data-tab="bebidas">🍵 Bebidas</button>
+            <button class="tab-button" data-tab="trabajadores">👥 Equipo</button>
+            <button class="tab-button" data-tab="postres">🍰 Postres</button>
+        </nav>
+
+        <main class="content-wrapper">
+            <div id="inventario" class="tab-content active">
+                <div class="section-header">
+                    <h2>Gestión de Inventario</h2>
+                    <button class="btn btn-primary" onclick="showAddForm('inventario')">+ Agregar Producto</button>
+                </div>
+                
+                <div id="inventario-form" class="form-container" style="display: none;">
+                    <h3 id="inventario-form-title">Agregar Producto</h3>
+                    <form id="inventario-form-element" onsubmit="handleInventarioSubmit(event)">
+                        <input type="hidden" id="inventario-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="inventario-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad:</label>
+                            <input type="number" id="inventario-cantidad" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Unidad:</label>
+                            <input type="text" id="inventario-unidad" required placeholder="Ej: Kg, Litros, Unidades">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('inventario')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Cantidad</th>
+                            <th>Unidad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventario-data"></tbody>
+                </table>
+            </div>
+
+            <div id="bebidas" class="tab-content">
+                <div class="section-header">
+                    <h2>Menú de Bebidas</h2>
+                    <button class="btn btn-primary" onclick="showAddForm('bebidas')">+ Agregar Bebida</button>
+                </div>
+
+                <div id="bebidas-form" class="form-container" style="display: none;">
+                    <h3 id="bebidas-form-title">Agregar Bebida</h3>
+                    <form id="bebidas-form-element" onsubmit="handleBebidasSubmit(event)">
+                        <input type="hidden" id="bebidas-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="bebidas-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="bebidas-descripcion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio ($):</label>
+                            <input type="number" id="bebidas-precio" required min="0" step="0.01">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('bebidas')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bebidas-data"></tbody>
+                </table>
+            </div>
+
+            <div id="trabajadores" class="tab-content">
+                <div class="section-header">
+                    <h2>Nuestro Equipo</h2>
+                    <button class="btn btn-primary" onclick="showAddForm('trabajadores')">+ Agregar Trabajador</button>
+                </div>
+
+                <div id="trabajadores-form" class="form-container" style="display: none;">
+                    <h3 id="trabajadores-form-title">Agregar Trabajador</h3>
+                    <form id="trabajadores-form-element" onsubmit="handleTrabajadoresSubmit(event)">
+                        <input type="hidden" id="trabajadores-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="trabajadores-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Rol:</label>
+                            <select id="trabajadores-rol" required>
+                                <option value="">Seleccione un rol</option>
+                                <option value="Gerente General">Gerente General</option>
+                                <option value="Gerente de Operaciones">Gerente de Operaciones</option>
+                                <option value="Barista">Barista</option>
+                                <option value="Cajero">Cajero</option>
+                                <option value="Mesero">Mesero</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('trabajadores')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trabajadores-data"></tbody>
+                </table>
+            </div>
+
+            <div id="postres" class="tab-content">
+                <div class="section-header">
+                    <h2>Repostería y Acompañamientos</h2>
+                    <button class="btn btn-primary" onclick="showAddForm('postres')">+ Agregar Postre</button>
+                </div>
+
+                <div id="postres-form" class="form-container" style="display: none;">
+                    <h3 id="postres-form-title">Agregar Postre</h3>
+                    <form id="postres-form-element" onsubmit="handlePostresSubmit(event)">
+                        <input type="hidden" id="postres-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="postres-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="postres-descripcion" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio ($):</label>
+                            <input type="number" id="postres-precio" required min="0" step="0.01">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="cancelForm('postres')">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postres-data"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <script src="app.js"></script>
+</body>
+</html>
